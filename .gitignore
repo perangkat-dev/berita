@@ -31,3 +31,4 @@ Thumbs.db
 .devcontainer/
 /draft.yaml
 /.blueprint
+test/

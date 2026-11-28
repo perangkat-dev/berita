@@ -25,6 +25,7 @@ class UsersTable
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('role')
+                    ->badge()
                     ->searchable(),
                 IconColumn::make('is_active')
                     ->boolean(),

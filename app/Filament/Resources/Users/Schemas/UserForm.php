@@ -5,7 +5,10 @@ namespace App\Filament\Resources\Users\Schemas;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+Use Filament\Forms\Components\Select;
 use Filament\Schemas\Schema;
+use App\Enums\UserRole;
+
 
 class UserForm
 {
@@ -23,9 +26,12 @@ class UserForm
                 TextInput::make('password')
                     ->password()
                     ->required(),
-                TextInput::make('role')
+                Select::make('role')
+                    ->label('Role Pengguna')
+                    ->options(UserRole::class)
+                    ->default(UserRole::User)
                     ->required()
-                    ->default('user'),
+                    ->native(false),
                 Toggle::make('is_active')
                     ->required(),
             ]);
